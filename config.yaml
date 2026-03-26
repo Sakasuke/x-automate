@@ -1,0 +1,120 @@
+# ============================================================
+# X自動化システム 設定ファイル
+# ============================================================
+
+# --- 投稿モード ---
+# "auto"   : X APIで自動投稿
+# "draft"  : draftsフォルダに下書きを保存（手動投稿用）
+posting_mode: draft
+
+# --- 毎日の投稿スケジュール（24h形式）---
+post_schedule:
+  - "07:00"   # 朝の情報発信（通勤時間帯 ← Xアルゴリズム的に高エンゲージメント）
+  - "12:30"   # 昼休み
+  - "21:00"   # 夜（帰宅後タイム ← 最もエンゲージメント高い）
+
+# --- 1日の投稿数と種類 ---
+daily_posts:
+  total: 3
+  types:
+    # 朝: 業界トレンド・情報提供型（拡散狙い）
+    morning:
+      type: "insight"        # short_tweet / thread / long_post / insight
+      max_chars: 800
+      use_hashtags: true
+    # 昼: 実践的Tip・エンゲージメント型
+    noon:
+      type: "thread"
+      thread_count: 4        # ツリー投稿の枚数
+      max_chars: 500         # 1ツイートあたり
+      use_hashtags: true
+    # 夜: 深掘り・記事型（フォロワー定着狙い）
+    evening:
+      type: "long_post"
+      max_chars: 2000
+      use_hashtags: true
+
+# --- ブランドボイス設定 ---
+brand_voice:
+  name: "あなた"                    # ← 本名 or ハンドルネームに変更してください
+  persona: |
+    AIとマーケティングの融合を実践する先駆者。
+    難しいAI技術を「売上につながる具体的な施策」に落とし込むことが得意。
+    堅苦しい解説より、明日から使えるリアルな話を届けることを信条とする。
+    語り口は親しみやすく、でも本質を突く。
+  tone:
+    - "専門用語は使うが、すぐ具体例で補足する"
+    - "自分の失敗談や気づきを交えてリアリティを出す"
+    - "「〇〇だと思っていたら実は〜」という切り口が多い"
+    - "数字・事例・比較を使って説得力を高める"
+    - "最後に読者への問いかけや行動促進を入れる"
+  avoid:
+    - "過度に丁寧すぎる敬語（フォーマルすぎる）"
+    - "根拠のない煽り・誇張"
+    - "競合他者への直接攻撃"
+    - "政治・宗教・センシティブな話題"
+
+# --- メインテーマ・ハッシュタグ ---
+topics:
+  primary:
+    - "AI×マーケティング"
+    - "AI×集客"
+    - "AI×売上UP"
+    - "生成AI活用"
+    - "ChatGPT活用"
+  hashtags:
+    always_use:
+      - "#AI活用"
+      - "#マーケティング"
+    rotating:
+      - "#ChatGPT"
+      - "#生成AI"
+      - "#集客"
+      - "#売上UP"
+      - "#Webマーケティング"
+      - "#SNSマーケティング"
+      - "#コンテンツマーケティング"
+      - "#DX"
+      - "#起業家"
+      - "#マーケター"
+
+# --- RSSフィード（情報収集元）---
+rss_feeds:
+  # AI全般
+  - url: "https://news.google.com/rss/search?q=AI+マーケティング+集客&hl=ja&gl=JP&ceid=JP:ja"
+    label: "Google News: AIマーケティング(JP)"
+  - url: "https://news.google.com/rss/search?q=生成AI+ビジネス活用&hl=ja&gl=JP&ceid=JP:ja"
+    label: "Google News: 生成AIビジネス(JP)"
+  - url: "https://news.google.com/rss/search?q=ChatGPT+marketing+sales&hl=en&gl=US&ceid=US:en"
+    label: "Google News: ChatGPT Marketing(EN)"
+  - url: "https://news.google.com/rss/search?q=AI+marketing+automation+2024&hl=en&gl=US&ceid=US:en"
+    label: "Google News: AI Marketing Auto(EN)"
+  - url: "https://venturebeat.com/category/ai/feed/"
+    label: "VentureBeat AI"
+  - url: "https://techcrunch.com/category/artificial-intelligence/feed/"
+    label: "TechCrunch AI"
+  - url: "https://www.marketingaiinstitute.com/blog/rss.xml"
+    label: "Marketing AI Institute"
+
+# --- QA設定 ---
+qa:
+  # リスクスコアの閾値（0-10, 7以上は要修正）
+  risk_threshold: 6
+  # 自動修正を試みるか
+  auto_fix: true
+  # 最大修正試行回数
+  max_fix_attempts: 2
+
+# --- レート制限設定 ---
+rate_limits:
+  # ツイート間の最小待機秒数
+  min_wait_between_posts: 30
+  # X API エラー時のリトライ回数
+  max_retries: 3
+
+# --- ストレージ ---
+storage:
+  db_path: "output/x_automation.db"
+  drafts_dir: "output/drafts"
+  # 何日分のデータを保持するか
+  retention_days: 30

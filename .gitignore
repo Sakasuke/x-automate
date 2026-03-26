@@ -1,0 +1,28 @@
+# 環境変数（APIキーが含まれるため絶対にコミットしない）
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.spec
+
+# データベース・出力ファイル
+output/x_automation.db
+output/x_automation.db-journal
+output/x_automation.db-wal
+output/x_automation.db-shm
+output/drafts/
+
+# macOSシステムファイル
+.DS_Store
+.AppleDouble
+
+# PyInstaller
+dist/
+build/
